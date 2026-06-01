@@ -1,0 +1,28 @@
+# Data files (downloaded from Kaggle or generated via yfinance)
+data/stocks/
+data/*.csv
+!data/.gitkeep
+
+# Model checkpoints
+models/*
+!models/.gitkeep
+
+# Results and generated outputs
+results/*
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+
+# Kaggle
+kaggle.json

@@ -12,80 +12,14 @@ Develop a Machine Learning model to predict stock market prices and trends using
 
 ---
 
-## Milestone 1: Project Setup and Dataset Preparation
+## Quick Start
 
-### Tasks
-- Create GitHub repository structure
-- Create a `data/` folder for dataset storage
-- Download stock market dataset from Kaggle
-- Place dataset files inside the `data/` folder
-- Organize project folders and files
-- Install required Python libraries
-- Configure development environment
-- Explore dataset structure and stock market attributes
-- Define project workflow and objectives
+```bash
+pip install -r requirements.txt
+python main.py
+```
 
-### Deliverable
-Project environment configured and dataset prepared inside the `data/` folder.
-
----
-
-## Milestone 2: Data Preprocessing and Exploratory Analysis
-
-### Tasks
-- Load dataset from the `data/` folder into Python
-- Handle missing and duplicate records
-- Normalize stock price features
-- Perform feature engineering
-- Create time-series features
-- Conduct exploratory data analysis (EDA)
-- Visualize stock price trends and market movements
-- Analyze feature correlations
-- Split dataset into training and testing datasets
-
-### Deliverable
-Processed dataset ready for model training.
-
----
-
-## Milestone 3: Model Development and Training
-
-### Tasks
-- Select forecasting algorithm (Linear Regression, Random Forest, XGBoost, or LSTM)
-- Configure model parameters
-- Train stock market prediction model
-- Monitor training performance
-- Perform hyperparameter tuning
-- Save trained model checkpoints
-- Compare model performance iterations
-- Improve forecasting accuracy
-
-### Deliverable
-Trained stock market prediction model.
-
----
-
-## Milestone 4: Model Evaluation and Results Analysis
-
-### Tasks
-- Evaluate model performance
-- Calculate MAE (Mean Absolute Error)
-- Calculate RMSE (Root Mean Square Error)
-- Measure R² Score
-- Compare predicted vs actual stock prices
-- Visualize forecasting performance
-- Identify model limitations
-- Document findings and observations
-- Update README documentation
-
-### Deliverable
-Final stock market prediction system with performance evaluation.
-
----
-
-## Expected Outcome
-
-Develop an AI-powered stock market forecasting system capable of predicting stock price movements and supporting financial analytics.
+For detailed setup and execution instructions, see **[HOW_TO_RUN.md](HOW_TO_RUN.md)**.
 
 ---
 
@@ -93,7 +27,7 @@ Develop an AI-powered stock market forecasting system capable of predicting stoc
 
 - Python
 - Scikit-learn
-- TensorFlow / PyTorch
+- TensorFlow
 - Pandas
 - NumPy
 - XGBoost
@@ -108,23 +42,78 @@ Develop an AI-powered stock market forecasting system capable of predicting stoc
 ```text
 stock-market-prediction-ml/
 │
-├── data/
-│   └── stock_market_dataset.csv
+├── data/                          # Dataset storage (Kaggle or sample data)
+│   ├── stocks/                    # Individual ticker CSV files
+│   └── stock_market_dataset.csv   # Combined dataset
+│
+├── models/                        # Saved trained model checkpoints
+│
+├── results/
+│   ├── figures/                   # EDA and prediction visualizations
+│   ├── evaluation/                # Evaluation metrics (JSON)
+│   └── reports/                   # Evaluation and EDA reports
 │
 ├── notebooks/
-├── models/
-├── results/
+│   └── exploratory_analysis.ipynb # Interactive EDA notebook
+│
 ├── src/
-├── requirements.txt
-├── README.md
-└── main.py
+│   ├── config.py                  # Project configuration
+│   ├── data_loader.py             # Dataset download and loading
+│   ├── preprocessing.py           # Data cleaning and splitting
+│   ├── feature_engineering.py     # Time-series feature creation
+│   ├── eda.py                     # Exploratory data analysis
+│   ├── train.py                   # Model training pipeline
+│   ├── evaluate.py                # Model evaluation and visualization
+│   ├── utils.py                   # Shared utilities
+│   └── models/
+│       ├── sklearn_models.py      # Linear Regression, RF, XGBoost
+│       └── lstm_model.py          # LSTM deep learning model
+│
+├── docs/
+│   └── PROJECT_DOCUMENTATION.md   # Detailed project documentation
+│
+├── main.py                        # Main execution file
+├── requirements.txt               # Python dependencies
+├── HOW_TO_RUN.md                  # Step-by-step run instructions
+└── README.md
 ```
+
+---
+
+## Models Implemented
+
+| Model | Algorithm | Saved To |
+| --- | --- | --- |
+| Linear Regression | Scikit-learn | `models/{ticker}_linear_regression.joblib` |
+| Random Forest | Scikit-learn | `models/{ticker}_random_forest.joblib` |
+| XGBoost | XGBoost | `models/{ticker}_xgboost.joblib` |
+| LSTM | TensorFlow/Keras | `models/{ticker}_lstm.keras` |
+
+---
+
+## Evaluation Metrics
+
+- **MAE** (Mean Absolute Error)
+- **RMSE** (Root Mean Squared Error)
+- **R² Score**
+- **MAPE** (Mean Absolute Percentage Error)
+
+Results are saved to `results/evaluation/` and `results/reports/`.
+
+---
+
+## Milestones Completed
+
+- [x] Milestone 1: Project setup and dataset preparation
+- [x] Milestone 2: Data preprocessing and exploratory analysis
+- [x] Milestone 3: Model development and training
+- [x] Milestone 4: Model evaluation and results analysis
 
 ---
 
 ## Future Improvements
 
-- Improve forecasting accuracy
+- Improve forecasting accuracy with additional features
 - Integrate real-time stock market APIs
 - Add sentiment analysis from financial news
 - Optimize time-series prediction models
